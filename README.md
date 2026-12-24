@@ -406,6 +406,25 @@ python3 server.py
 
 ---
 
+### [`parallax-window/`](parallax-window/) — PARALLAX WINDOW
+
+Turns your monitor into a window. The webcam works out where your eyes are, and the 3D scene is redrawn for precisely that spot, so leaning left lets you peer round to the right. There is a gallery, a view over some hills, an aquarium, and a mode that takes another window on your desktop and extrudes its text into solid objects, for those who felt their email lacked physical menace.
+
+It works for one viewer at a time and is most convincing with one eye closed, which makes it the only project here designed for pirates. Video never leaves the machine.
+
+> *"What do you see?" "A fish. It is coming out of the monitor." "It's only a model."*
+
+**Run with:**
+```bash
+cd parallax-window
+npm install
+npm run serve
+# Then: http://localhost:5178 (or just double-click start.bat on Windows)
+```
+Needs Node 18+, not Python, in defiance of the General Notes below.
+
+---
+
 ## General Notes
 
 - Everything here requires Python 3.10+ because I refuse to write `Union[X, Y]` when `X | Y` exists.

@@ -1,0 +1,37 @@
+:root { color-scheme: dark; --ink: #f4efe4; --dim: #b3c0bb; --panel: rgb(18 32 31 / .9); --line: rgb(244 239 228 / .16); --hot: #ffb43d; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100vh; overflow: hidden; background: #14201f; color: var(--ink); font: 15px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#cam { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+button { font: inherit; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+button:hover { background: rgb(244 239 228 / .1); }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+#intro { position: fixed; left: 50%; top: 50%; translate: -50% -50%; width: min(430px, calc(100vw - 32px)); padding: 30px 32px 22px; background: var(--panel); border-radius: 12px; }
+h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.15; font-weight: 650; letter-spacing: -.01em; }
+#intro p { margin: 0 0 18px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.row button, #reset { border-color: var(--line); }
+.row .primary { background: var(--hot); color: #1d1503; border-color: transparent; font-weight: 600; }
+.row .primary:hover { background: #ffc566; }
+#error { color: #ffb4a0; margin: 14px 0 0 !important; }
+#error:empty { display: none; }
+.note { color: var(--dim); font-size: 13px; }
+#intro .note { margin: 16px 0 0; }
+#bar { position: fixed; left: 50%; width: max-content; bottom: 18px; translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; max-width: calc(100vw - 24px); padding: 6px; background: var(--panel); border-radius: 10px; transition: opacity .3s; }
+#scenes { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 8px; border-inline: 1px solid var(--line); }
+#scenes [aria-pressed=true] { background: var(--ink); color: #14201f; }
+#status { padding: 0 10px; color: var(--dim); font-size: 13px; }
+#share { color: var(--hot); }
+#settings { position: fixed; right: 18px; bottom: 84px; width: 300px; max-height: calc(100vh - 110px); overflow: auto; padding: 18px; background: var(--panel); border-radius: 12px; }
+#settings label { display: flex; justify-content: space-between; }
+#settings output { font-variant-numeric: tabular-nums; color: var(--dim); }
+#settings input[type=range] { width: 100%; margin: 4px 0 12px; accent-color: var(--hot); }
+#settings .note { margin: -4px 0 14px; }
+#settings .check { justify-content: flex-start; gap: 8px; margin-bottom: 14px; }
+.check input { accent-color: var(--hot); }
+#preview { position: fixed; left: 18px; top: 18px; width: 160px; border-radius: 8px; transition: opacity .3s; }
+.quiet { cursor: none; }
+.quiet #bar, .quiet #preview { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #bar, #preview { transition: none; } }
